@@ -215,7 +215,7 @@ module.exports.sendRestPassword = async ({ email }) => {
     {
       subject: "Reset Password Request",
       text: `Your reset code is ${resetPsswod}`,
-      html: `<p>Your reset code is <strong>${resetPsswod}</strong> login with this password and Update your password do not <weak>share it with anyone.</weak></p>`,
+      html: `<p> Dear User ${isUserFound.full_name}, Your reset code is <strong>${resetPsswod}</strong> login with this password and Update your password do not <weak>share it with anyone.</weak></p>`,
     },
     isUserFound,
   );
