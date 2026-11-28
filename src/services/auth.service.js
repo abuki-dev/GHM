@@ -6,7 +6,12 @@ const {
   ConflictError,
   BadRequestError,
 } = require("../utils/app.errors");
-const { signToken, cookieOptions } = require("../utils/token");
+const {
+  signToken,
+  cookieOptions,
+  signRefreshToken,
+} = require("../utils/token");
+const { sign } = require("jsonwebtoken");
 
 module.exports.insertUser = async ({
   full_name,
@@ -134,7 +139,7 @@ module.exports.loginUser = async ({ email, password }) => {
   }
   // 4. Create signed JWT with identity and role
   const token = signToken(user);
-
+  const refreshToken = signRefreshToken(user);
   // 5. Remove password hash from the user document before returning
   const userObject = user.toObject();
   delete userObject.password;
@@ -142,6 +147,7 @@ module.exports.loginUser = async ({ email, password }) => {
   return {
     user: userObject,
     token,
+    refreshToken,
   };
 };
 module.exports.logoutUser = async (res) => {

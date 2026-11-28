@@ -10,7 +10,7 @@ const {
   updateMyProfile,
   updatePassword,
 } = require("../services/auth.service");
-const { cookieOptions } = require("../utils/token");
+const { cookieOptions, refreshCookiesOpts } = require("../utils/token");
 
 module.exports.register = async (req, res, next) => {
   try {
@@ -31,13 +31,15 @@ module.exports.register = async (req, res, next) => {
 
 module.exports.login = async (req, res, next) => {
   try {
-    const { user, token } = await loginUser(req.body);
+    const { user, token, refreshToken } = await loginUser(req.body);
     res.cookie("token", token, cookieOptions);
+    res.cookie("refreshToken", refreshToken, refreshCookiesOpts);
     return res.json({
       success: true,
       message: "Login successful",
       user,
       token,
+      refreshToken,
     });
   } catch (error) {
     next(error);
