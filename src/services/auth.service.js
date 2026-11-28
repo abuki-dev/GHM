@@ -220,7 +220,7 @@ module.exports.sendRestPassword = async ({ email }) => {
     isUserFound,
   );
   return {
-    message: "Reset password email sent successfully. Please check your inbox.",
+    message: ` Reset password email sent to ${isUserFound.email} successfully. Please check your inbox.`,
     success: true,
   };
 };
