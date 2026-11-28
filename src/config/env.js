@@ -16,6 +16,7 @@ const env = {
   ADMIN_PHONE: process.env.ADMIN_PHONE,
   SEED_PASSWORD: process.env.SEED_PASSWORD,
   SEED_DATABASE: process.env.SEED_DATABASE,
+  REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET,
 };
 env.isProd = env.NODE_ENV === "production";
 
