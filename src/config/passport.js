@@ -11,9 +11,13 @@ const fromCookieOrHeader = (req) => {
 
 passport.use(
   new JwtStrategy(
-    { jwtFromRequest: fromCookieOrHeader, secretOrKey: env.JWT_SECRET, algorithms: ["HS256"] },
-    (payload, done) => done(null, { id: payload.sub, role: payload.role })
-  )
+    {
+      jwtFromRequest: fromCookieOrHeader,
+      secretOrKey: env.JWT_SECRET,
+      algorithms: ["HS256"],
+    },
+    (payload, done) => done(null, { id: payload.sub, role: payload.role }),
+  ),
 );
 
 module.exports = passport;
