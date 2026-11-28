@@ -77,3 +77,15 @@ module.exports.getPagination = (page = 1) => {
   const skip = (currentPage - 1) * limit;
   return { limit, skip };
 };
+module.exports.generateResetCode = () => {
+  // Removed confusing characters like 0, O, I, l, 1 so users don't mistype from email
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  let code = "";
+
+  for (let i = 0; i < 10; i++) {
+    const randomIndex = crypto.randomInt(0, chars.length);
+    code += chars[randomIndex];
+  }
+
+  return code;
+};
