@@ -10,6 +10,7 @@ const {
   getProfile,
   updateProfile,
   changePassword,
+  resetPassword,
 } = require("../controllers/auth.controller");
 const {
   ValidateRegister,
@@ -41,6 +42,12 @@ authRouter.post(
   validateLogin,
   handleValidationErrors,
   login,
+);
+authRouter.post(
+  "/password-rest",
+  ValidateRegister[1],
+  handleValidationErrors,
+  resetPassword,
 );
 authRouter.use(authenticate);
 authRouter.post(

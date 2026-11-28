@@ -11,7 +11,8 @@ const {
   cookieOptions,
   signRefreshToken,
 } = require("../utils/token");
-
+const { generateResetCode } = require("../utils/helpers");
+const { sendEmail } = require("../utils/sendemail");
 
 module.exports.insertUser = async ({
   full_name,
@@ -200,4 +201,24 @@ module.exports.updatePassword = async ({ oldPassword, password }, { id }) => {
   user.password = hashedPassword;
   await user.save();
   return { message: "Password changed successfully", success: true };
+};
+module.exports.sendRestPassword = async ({ email }) => {
+  const isUserFound = await Users.findOne({ email });
+  if (!isUserFound) {
+    throw new BadRequestError("User not found with this email Try again.");
+  }
+  const resetPsswod = generateResetCode();
+
+  await sendEmail(
+    {
+      subject: "Reset Password Request",
+      text: `Your reset code is ${resetPsswod}`,
+      html: `<p>Your reset code is <strong>${resetPsswod}</strong> login with this password and Update your password do not <weak>share it with anyone.</weak></p>`,
+    },
+    isUserFound,
+  );
+  return {
+    message: "Reset password email sent successfully. Please check your inbox.",
+    success: true,
+  };
 };
