@@ -208,7 +208,9 @@ module.exports.sendRestPassword = async ({ email }) => {
     throw new BadRequestError("User not found with this email Try again.");
   }
   const resetPsswod = generateResetCode();
-
+  const hashedPassword = await hash(resetPsswod, 10);
+  isUserFound.password = hashedPassword;
+  await isUserFound.save();
   await sendEmail(
     {
       subject: "Reset Password Request",
