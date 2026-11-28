@@ -1,5 +1,5 @@
 const { Checkins, MembershipPurchase } = require("../migrations");
-
+const crypto = require("crypto");
 module.exports.toMinutes = (timeStr) => {
   // Handles both "10:30" strings and plain numbers like 10
   if (typeof timeStr === "number") return timeStr * 60;

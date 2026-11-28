@@ -43,7 +43,7 @@ authRouter.post(
   handleValidationErrors,
   login,
 );
-authRouter.post(
+authRouter.patch(
   "/password-rest",
   ValidateRegister[1],
   handleValidationErrors,
