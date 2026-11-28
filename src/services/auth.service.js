@@ -11,7 +11,7 @@ const {
   cookieOptions,
   signRefreshToken,
 } = require("../utils/token");
-const { sign } = require("jsonwebtoken");
+
 
 module.exports.insertUser = async ({
   full_name,
